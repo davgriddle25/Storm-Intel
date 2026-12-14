@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070f;
+  --foreground: #e8e8f2;
+  --storm: #8b5cf6;
+  --storm-2: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-storm: var(--storm);
+  --color-storm-2: var(--storm-2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* In a layer so utility classes (e.g. bg-*) can override these. */
+@layer components {
+.card {
+  @apply rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-lg bg-storm px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/5;
+}
+
+.input {
+  @apply w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-storm focus:outline-none;
+}
+
+.prose-storm h2 { @apply mt-8 mb-3 text-2xl font-bold; }
+.prose-storm h3 { @apply mt-6 mb-2 text-xl font-semibold; }
+.prose-storm p { @apply my-3 leading-7 text-white/80; }
+.prose-storm ul { @apply my-3 list-disc pl-6 text-white/80; }
+.prose-storm ol { @apply my-3 list-decimal pl-6 text-white/80; }
+.prose-storm li { @apply my-1; }
+.prose-storm a { @apply text-storm underline; }
+.prose-storm img { @apply my-4 rounded-lg; }
+.prose-storm table { @apply my-4 w-full border-collapse text-sm; }
+.prose-storm th, .prose-storm td { @apply border border-white/10 px-3 py-2 text-left; }
+.prose-storm th { @apply bg-white/5; }
+.prose-storm blockquote { @apply my-4 border-l-4 border-storm pl-4 text-white/70; }
+.prose-storm code { @apply rounded bg-white/10 px-1 py-0.5 text-sm; }
+}
